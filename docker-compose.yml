@@ -1,0 +1,66 @@
+services:
+  citus-coordinator:
+    image: citusdata/citus:12.1
+    container_name: citus-coordinator
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: matricula
+      POSTGRES_PASSWORD: Admin123
+      PGUSER: postgres
+      PGPASSWORD: Admin123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_coordinator_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  citus-worker1:
+    image: citusdata/citus:12.1
+    container_name: citus-worker1
+    environment:
+      POSTGRES_DB: matricula
+      POSTGRES_PASSWORD: Admin123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker1_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  citus-worker2:
+    image: citusdata/citus:12.1
+    container_name: citus-worker2
+    environment:
+      POSTGRES_DB: matricula
+      POSTGRES_PASSWORD: Admin123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - citus_worker2_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  dwh:
+    build: ./dwh/docker
+    image: proyecto-abd/dwh:1.0
+    container_name: dwh
+    ports: ["1522:1521"]
+    environment:
+      ORACLE_PASSWORD: Admin123
+      TZ: America/Tegucigalpa
+    volumes:
+      - dwh_data:/opt/oracle/oradata
+      - ./dwh/mongo:/opt/etl/mongo
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  citus_coordinator_data:
+  citus_worker1_data:
+  citus_worker2_data:
+  mongo_data:
+  dwh_data:

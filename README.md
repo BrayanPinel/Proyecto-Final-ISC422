@@ -38,11 +38,11 @@ Mongo evaluación ── tabla externa (mongoexport) ────────┘
 ## Estructura del repositorio
 
 ```text
-docker/              docker-compose de Citus, Mongo y el DWH
+docker-compose.yml   Citus, Mongo y el DWH en una sola red
 oracle_planilla/     DDL, datos y CRUD de la base de planilla
 citus_matricula/     DDL, distribución y datos de matrícula
 mongo_evaluaciones/  colecciones, datos y documento de ejemplo
-dwh/                 modelo, log, DB Links, ETL y jobs
+dwh/                 Dockerfile, gateway, Mongo, modelo, log, DB Links, ETL y jobs
 powerbi/             archivo .pbix y capturas
 docs/                diagramas, informe y manual de instalación
 ```
