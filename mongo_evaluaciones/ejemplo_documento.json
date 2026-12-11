@@ -1,0 +1,32 @@
+{
+  "cuestionarios": {
+    "_id": 1,
+    "nombre": "Evaluacion docente",
+    "escala": "1 a 5",
+    "preguntas": [
+      { "numero": 1, "texto": "El docente domina los temas de la asignatura" },
+      { "numero": 2, "texto": "El docente explica con claridad" },
+      { "numero": 3, "texto": "El docente cumple con el horario de clase" },
+      { "numero": 4, "texto": "El docente evalua de acuerdo a lo explicado" },
+      { "numero": 5, "texto": "El docente atiende las dudas de los estudiantes" }
+    ]
+  },
+  "evaluaciones": {
+    "_id": { "$oid": "6b1b8e0087bda0cd02f7701e" },
+    "id_seccion": 10452,
+    "cod_periodo": "2026-3",
+    "num_empleado": 10001,
+    "cuenta_estudiante": "20231000456",
+    "fecha": { "$date": "2026-11-20T10:15:00Z" },
+    "respuestas": [
+      { "pregunta": 1, "puntaje": 5 },
+      { "pregunta": 2, "puntaje": 4 },
+      { "pregunta": 3, "puntaje": 5 },
+      { "pregunta": 4, "puntaje": 4 },
+      { "pregunta": 5, "puntaje": 5 }
+    ],
+    "promedio": 4.6,
+    "id_cuestionario": 1,
+    "comentario": "Explica bien"
+  }
+}
