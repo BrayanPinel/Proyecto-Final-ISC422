@@ -1,6 +1,6 @@
 # Proyecto-Final-ISC422
 
-Mini Data Warehouse. Proyecto final de Administración de Bases de Datos (IS-422), sección 1800, III periodo 2026, Universidad Nacional Autónoma de Honduras.
+Mini Data Warehouse. Proyecto final de Administración de Bases de Datos (ISC-422), sección 1800, III periodo 2026, Universidad Nacional Autónoma de Honduras.
 
 Catedrático: Ing. Erick Vladimir Reyes Marín.
 
@@ -43,6 +43,8 @@ oracle_planilla/     DDL, datos y CRUD de la base de planilla
 citus_matricula/     DDL, distribución y datos de matrícula
 mongo_evaluaciones/  colecciones, datos y documento de ejemplo
 dwh/                 Dockerfile, gateway, Mongo, modelo, log, DB Links, ETL y jobs
-powerbi/             archivo .pbix y capturas
-docs/                diagramas, informe y manual de instalación
+powerbi/             archivo .pbix con los 5 reportes
+docs/                diagramas, documentacion y manual de instalación
 ```
+
+Para levantar todo desde cero, ver [docs/manual_instalacion.md](docs/manual_instalacion.md).
