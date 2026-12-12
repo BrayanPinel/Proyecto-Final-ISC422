@@ -1,0 +1,13 @@
+pgbench (16.6 (Debian 16.6-1.pgdg120+1))
+transaction type: /carga_matricula.sql
+scaling factor: 1
+query mode: simple
+number of clients: 100
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 32023
+number of failed transactions: 0 (0.000%)
+latency average = 187.753 ms
+initial connection time = 134.098 ms
+tps = 532.614164 (without initial connection time)
