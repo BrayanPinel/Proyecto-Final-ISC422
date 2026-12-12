@@ -2,6 +2,7 @@ services:
   citus-coordinator:
     image: citusdata/citus:12.1
     container_name: citus-coordinator
+    command: postgres -c max_connections=300
     ports: ["5432:5432"]
     environment:
       POSTGRES_DB: matricula
@@ -16,6 +17,7 @@ services:
   citus-worker1:
     image: citusdata/citus:12.1
     container_name: citus-worker1
+    command: postgres -c max_connections=300
     environment:
       POSTGRES_DB: matricula
       POSTGRES_PASSWORD: Admin123
@@ -27,6 +29,7 @@ services:
   citus-worker2:
     image: citusdata/citus:12.1
     container_name: citus-worker2
+    command: postgres -c max_connections=300
     environment:
       POSTGRES_DB: matricula
       POSTGRES_PASSWORD: Admin123

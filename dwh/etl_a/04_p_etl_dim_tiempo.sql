@@ -1,10 +1,9 @@
-/* ETL 4 (volatil): calendario desde el primer anio con pagos en planilla hasta el fin del anio en curso, con periodo academico de 4 meses */
+/* ETL 4 (volatil): calendario desde diciembre 2023 (primera matricula en Citus: 22 de diciembre) hasta el fin del anio en curso, con periodo academico de 4 meses */
 CREATE OR REPLACE PROCEDURE C##DWH.P_ETL_DIM_TIEMPO AS
     v_start_time DATE := SYSDATE;
-    v_fecha_inicio DATE;
+    v_fecha_inicio DATE := TO_DATE('2023-12-01', 'YYYY-MM-DD');
     v_fecha_fin DATE := ADD_MONTHS(TRUNC(SYSDATE, 'YYYY'), 12) - 1;
 BEGIN
-    SELECT TRUNC(MIN(FECHA_PAGO), 'YYYY') INTO v_fecha_inicio FROM TBL_PERIODOS_PAGO@LNK_PLANILLA;
     EXECUTE IMMEDIATE 'ALTER TABLE TBL_FACT_PLANILLA DISABLE CONSTRAINT TBL_FACT_PLANILLA_TBL_DIM_TIEMPO_FK';
     EXECUTE IMMEDIATE 'ALTER TABLE TBL_FACT_EVALUACION_DOCENTE DISABLE CONSTRAINT TBL_FACT_EVALUACION_DOCENTE_TBL_DIM_TIEMPO_FK';
     DELETE FROM TBL_DIM_TIEMPO;
